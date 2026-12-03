@@ -51,18 +51,10 @@ export const siteConfig: SiteConfig = {
 	site_url: "https://archer.archerblog.workers.dev",
 
 	// 站点描述
-	description:
-		"游戏机制拆解、独立项目实践，以及一些关于代码和设计的思考。",
+	description: "游戏机制拆解、独立项目实践，以及一些关于代码和设计的思考。",
 
 	// 站点关键词
-	keywords: [
-		"Archer",
-		"游戏设计",
-		"机制拆解",
-		"独立开发",
-		"博客",
-		"Astro",
-	],
+	keywords: ["Archer", "游戏设计", "机制拆解", "独立开发", "博客", "Astro"],
 
 	// 主题色
 	themeColor: {
