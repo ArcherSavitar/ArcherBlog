@@ -51,6 +51,13 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	local: {
 		playlist: [
 			{
+				name: "Twilight Time",
+				artist: "The Platters",
+				url: "/assets/music/twilight-time.mp3",
+				cover: "/assets/music/twilight-time.jpg",
+				lrc: "/assets/music/twilight-time.lrc",
+			},
+			{
 				name: "使一颗心免于哀伤",
 				artist: "知更鸟 / HOYO-MiX / Chevy",
 				url: "/assets/music/使一颗心免于哀伤-哼唱.mp3",

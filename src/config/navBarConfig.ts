@@ -103,18 +103,19 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "material-symbols:link",
 		// 子菜单
 		children: [
-			{
-				name: "GitHub",
-				url: "https://github.com/CuteLeaf/Firefly",
-				external: true,
-				icon: "fa7-brands:github",
-			},
-			{
-				name: "Gitee",
-				url: "https://gitee.com/CuteLeaf/Firefly",
-				external: true,
-				icon: "fa7-brands:gitee",
-			},
+			// GitHub / Gitee 已隐藏，需要时取消注释即可恢复
+			// {
+			// 	name: "GitHub",
+			// 	url: "https://github.com/CuteLeaf/Firefly",
+			// 	external: true,
+			// 	icon: "fa7-brands:github",
+			// },
+			// {
+			// 	name: "Gitee",
+			// 	url: "https://gitee.com/CuteLeaf/Firefly",
+			// 	external: true,
+			// 	icon: "fa7-brands:gitee",
+			// },
 			{
 				name: "Firefly文档",
 				url: "https://docs-firefly.cuteleaf.cn",

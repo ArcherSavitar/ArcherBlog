@@ -105,6 +105,9 @@ export type SiteConfig = {
 	// 分类导航栏按钮样式："pill"=胶囊，"rectangle"=矩形（配色同胶囊）
 	categoryStyle?: "pill" | "rectangle";
 
+	// 预设分类：即使还没有文章归属该分类，也会出现在分类栏与分类页（数量显示为 0）
+	presetCategories?: string[];
+
 	// 标签样式："pill"=主题色胶囊，"pill-gray"=中性灰胶囊，"rectangle"=主题色矩形
 	tagStyle?: "pill" | "pill-gray" | "rectangle";
 

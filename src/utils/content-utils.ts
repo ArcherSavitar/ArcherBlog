@@ -1,4 +1,5 @@
 import { type CollectionEntry, getCollection } from "astro:content";
+import { siteConfig } from "@/config";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
@@ -202,6 +203,13 @@ export async function getCategoryList(): Promise<Category[]> {
 
 		count[categoryName] = count[categoryName] ? count[categoryName] + 1 : 1;
 	});
+
+	// 预设分类：补上没有文章的分类，数量为 0，保证它们在分类栏/分类页里可见
+	for (const preset of siteConfig.presetCategories ?? []) {
+		const name = preset.trim();
+		if (!name) continue;
+		if (!count[name]) count[name] = 0;
+	}
 
 	const lst = Object.keys(count).sort((a, b) => {
 		return (

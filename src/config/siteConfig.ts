@@ -42,7 +42,7 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "ArcherSavitar",
+	title: "Archer",
 
 	// 站点副标题
 	subtitle: "拆开游戏，再把它造回去",
@@ -56,7 +56,7 @@ export const siteConfig: SiteConfig = {
 
 	// 站点关键词
 	keywords: [
-		"ArcherSavitar",
+		"Archer",
 		"游戏设计",
 		"机制拆解",
 		"独立开发",
@@ -116,7 +116,7 @@ export const siteConfig: SiteConfig = {
 			alt: "🍀",
 		},
 		// 导航栏标题
-		title: "ArcherSavitar",
+		title: "Archer",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
@@ -146,6 +146,9 @@ export const siteConfig: SiteConfig = {
 	// "pill"：胶囊，主题色浅底圆角
 	// "rectangle"：矩形，配色同胶囊，仅圆角更小
 	categoryStyle: "rectangle",
+
+	// 预设分类：没有文章也会显示在分类栏和分类页，写了文章后自动带上数量
+	presetCategories: ["影评"],
 
 	// 标签样式，作用于文章列表底部标签、标签页和侧边栏标签
 	// "pill"：胶囊，主题色底圆角
