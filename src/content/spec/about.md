@@ -1,33 +1,27 @@
 # 关于我 / About Me
 
-你好，我是 **Archer**。兴趣很广泛：喜欢游戏、数码、电影影视剧、音乐、赛车，也喜欢折腾一些有意思的东西。
+你好！我是 **夏叶** ，一个在数字世界中默默无闻的一片叶子。
 
-日常做游戏机制拆解、写原型、写点前端和后端代码。
-这个站点是我的公开笔记本：作品放左边，长文放右边。
+## 🛠️ 关于本站
 
-## 兴趣
+这个网站使用 **Astro** 框架构建，采用了 [Firefly](https://github.com/CuteLeaf/Firefly) 模板，Firefly 是基于 [Fuwari](https://github.com/saicaca/fuwari) 的二次开发。
 
-- **游戏** —— 拆开一个玩法，看清它的规则、状态和反馈回路。
-- **数码** —— 各种小玩意，喜欢从零折腾到能用。
-- **电影影视剧** —— 反复重看，从不同角度拆。
-- **音乐** —— 干活时的循环播放列表。
-- **赛车** —— 看比赛，也研究赛车。
+**Firefly** 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为技术爱好者和内容创作者设计。该主题融合了现代 Web 技术栈，提供了丰富的功能模块和高度可定制的界面，让您能够轻松打造出专业且美观的个人博客网站。
 
-## 我在做什么
 
-- **游戏机制拆解** —— 拆开一个玩法，写清楚它的规则、状态和反馈回路。
-- **小型独立项目** —— 俄罗斯方块、贪吃蛇、传送门复刻、抽卡模拟器，都是从零写起的小玩具。
-- **技术实践** —— TypeScript、Python、Canvas、WebGL，以及构建这套站点本身。
+**🖥️在线预览： [Firefly - Demo site](https://firefly.cuteleaf.cn/)**
 
-## 工具箱
+**📝Firefly使用文档： [https://docs-firefly.cuteleaf.cn](https://docs-firefly.cuteleaf.cn/)**
 
-| 领域 | 用什么 |
-| --- | --- |
-| 语言 | TypeScript、Python、C# |
-| 图形 | Canvas 2D、WebGL、Unity |
-| 前端 | Astro、React、Tailwind CSS |
-| 后端 | Python、Node.js |
+**⭐Firefly开源地址：[https://github.com/CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly)** 
 
-## 联系我
+**⭐Fuwari开源地址：[https://github.com/saicaca/fuwari](https://github.com/saicaca/fuwari)**
 
-合作、讨论或者单纯想聊聊游戏设计，都欢迎。GitHub 上能找到我：[github.com/ArcherSavitar](https://github.com/ArcherSavitar)
+::github{repo="CuteLeaf/Firefly"}
+
+::github{repo="saicaca/fuwari"}
+
+---
+
+*感谢你的来访！希望在这里能找到对你有用的内容！*
+
