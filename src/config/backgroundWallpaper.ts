@@ -79,25 +79,30 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 				pauseTime: 2000,
 			},
 			// 是否显示标题下方的链接图标
-			linksEnable: false,
+			linksEnable: true,
 			// 首页横幅标题下方的链接图标（可选，支持 showName 显示文字）
 			// 图标支持 Iconify 格式：fa7-brands:github、fa7-solid:envelope、mdi:rss 等
 			links: [
 				{
 					name: "GitHub",
 					icon: "fa7-brands:github",
-					url: "https://github.com/CuteLeaf/Firefly",
-					showName: true,
+					url: "https://github.com/ArcherSavitar",
+					showName: false,
 				},
 				{
-					name: "Email",
-					icon: "fa7-solid:envelope",
-					url: "mailto:xiaye@msn.com",
+					name: "豆瓣",
+					icon: "simple-icons:douban",
+					url: "https://www.douban.com/people/220937581/",
 				},
 				{
-					name: "Sponsor",
-					icon: "material-symbols:favorite",
-					url: "https://blog.cuteleaf.cn/sponsor/",
+					name: "哔哩哔哩",
+					icon: "fa7-brands:bilibili",
+					url: "https://space.bilibili.com/34516169",
+				},
+				{
+					name: "小黑盒",
+					icon: "material-symbols:sports-esports",
+					url: "https://www.xiaoheihe.cn/app/user/profile/16535951",
 				},
 			],
 		},
