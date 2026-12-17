@@ -1,34 +1,37 @@
-name: Deploy to Cloudflare Workers
+name: Cloudflare Release
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 
-# 同一时间只跑一个部署，避免并发覆盖
+# PRs supersede earlier checks; master releases are not cancelled mid-deploy.
 concurrency:
-  group: cloudflare-deploy
-  cancel-in-progress: false
+  group: cloudflare-release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
+  production_checks:
+    name: Production Build and Browser Tests (Node 22)
     runs-on: ubuntu-latest
-    name: Build and deploy
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
-          # 版本取自 package.json 的 packageManager 字段
           run_install: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
           cache: pnpm
@@ -36,21 +39,80 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Wrangler whoami (诊断)
-        continue-on-error: true
-        run: pnpm exec wrangler whoami
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-
       - name: Build site
         run: pnpm build
         env:
-          # 可选：避免 GitHub 卡片抓取时触发匿名限流
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Deploy to Cloudflare Workers
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Test the production build
+        run: pnpm test:code-groups
+
+      - name: Archive verified build
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        run: tar -C dist -cf "$RUNNER_TEMP/site.tar" .
+
+      - name: Upload verified build
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site-${{ github.sha }}
+          path: ${{ runner.temp }}/site.tar
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+          compression-level: 0
+
+  deploy:
+    name: Deploy to Cloudflare Workers
+    needs: production_checks
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download verified build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site-${{ github.sha }}
+          path: ${{ runner.temp }}/site
+
+      - name: Restore verified build
+        run: |
+          test ! -e dist
+          mkdir dist
+          tar -xf "$RUNNER_TEMP/site/site.tar" -C dist
+          test -s dist/index.html
+
+      - name: Prevent a stale release
+        run: |
+          master_sha="$(git ls-remote --exit-code origin refs/heads/master | cut -f1)"
+          if [ "$master_sha" != "$GITHUB_SHA" ]; then
+            echo 'Release cancelled: master advanced or could not be verified.' >&2
+            exit 1
+          fi
+
+      - name: Deploy verified build to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          # 不传 accountId，由 wrangler 从 token 自动解析，避免手填错一位
           command: deploy
